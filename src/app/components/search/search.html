@@ -1,0 +1,44 @@
+<div class="search-container">
+	<form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+		<mat-form-field appearance="fill" class="mb-2">
+			<mat-label>Search</mat-label>
+			<input formControlName="text" matInput placeholder="enter what you want to search ...">
+			<mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+			<mat-hint>Hint: you can find all your answers here</mat-hint>
+		</mat-form-field>
+
+		<div class="form-footer">
+			<button matFab extended type="submit" [disabled]="isLoading$ | async">
+				<mat-icon>search</mat-icon>
+				Search
+			</button>
+		</div>
+	</form>
+
+	<div class="search-results">
+		@if (isLoading$ | async) {
+		<!-- <mat-progress-bar mode="determinate" [value]="progress$ | async"></mat-progress-bar> -->
+		<mat-progress-bar mode="indeterminate"></mat-progress-bar>
+		}
+
+		@if (booksDetails?.length && !!!(isLoading$ | async)) {
+		<table mat-table [dataSource]="booksDetails" class="mat-elevation-z8">
+			<!-- Name Column -->
+			<ng-container matColumnDef="name">
+				<th mat-header-cell *matHeaderCellDef> Author Name </th>
+				<td mat-cell *matCellDef="let element"> {{element.author_name}} </td>
+			</ng-container>
+
+			<!-- Publication Column -->
+			<ng-container matColumnDef="year">
+				<th mat-header-cell *matHeaderCellDef> First Publish Year </th>
+				<td mat-cell *matCellDef="let element"> {{element.first_publish_year}} </td>
+			</ng-container>
+
+			<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+			<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+		</table>
+		}
+	</div>
+
+</div>
